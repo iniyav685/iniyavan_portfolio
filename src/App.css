@@ -141,7 +141,6 @@ body, #root {
 
 nav {
   display: flex;
-  margin-top: 20px;
   justify-content: center;
   position: fixed;
   top: 0;
