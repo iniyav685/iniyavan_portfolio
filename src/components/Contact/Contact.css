@@ -73,5 +73,19 @@
 @media (max-width: 768px) {
     .contact-wrapper {
         grid-template-columns: 1fr;
+        gap: var(--spacing-xl);
+    }
+
+    .contact-container {
+        padding: 0 var(--spacing-sm);
+    }
+
+    .contact-description {
+        margin-bottom: var(--spacing-md);
+        font-size: 1rem;
+    }
+
+    .form-group {
+        margin-bottom: 1rem;
     }
 }
