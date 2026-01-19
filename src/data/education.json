@@ -1,14 +1,7 @@
 {
   "title": "Education & Skills",
   "institutions": [
-    {
-      "id": 1,
-      "name": "Bharani Park Hr Sec School",
-      "level": "Higher Secondary",
-      "location": "Bharani Park Hr Sec School, Karur",
-      "logo": "./school.jpg",
-      "logoAlt": "School Logo"
-    },
+
     {
       "id": 2,
       "name": "SSN College of Engineering",

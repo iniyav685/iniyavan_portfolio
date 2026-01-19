@@ -1,0 +1,113 @@
+.animated-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+    background: radial-gradient(ellipse at top, #1a1a2e 0%, #0a0a0a 50%);
+}
+
+.gradient-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.5;
+}
+
+.orb-1 {
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(100, 255, 218, 0.3) 0%, transparent 70%);
+    top: -200px;
+    right: -100px;
+    animation: orbMove1 20s ease-in-out infinite;
+}
+
+.orb-2 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(189, 52, 254, 0.25) 0%, transparent 70%);
+    bottom: -100px;
+    left: -100px;
+    animation: orbMove2 25s ease-in-out infinite;
+}
+
+.orb-3 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(255, 107, 107, 0.2) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: orbMove3 18s ease-in-out infinite;
+}
+
+@keyframes orbMove1 {
+
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    25% {
+        transform: translate(100px, -80px) scale(1.2);
+    }
+
+    50% {
+        transform: translate(-50px, 60px) scale(0.9);
+    }
+
+    75% {
+        transform: translate(50px, -40px) scale(1.1);
+    }
+}
+
+@keyframes orbMove2 {
+
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    25% {
+        transform: translate(-80px, 100px) scale(0.8);
+    }
+
+    50% {
+        transform: translate(100px, -50px) scale(1.3);
+    }
+
+    75% {
+        transform: translate(-60px, 80px) scale(1);
+    }
+}
+
+@keyframes orbMove3 {
+
+    0%,
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    33% {
+        transform: translate(-30%, -70%) scale(1.1);
+    }
+
+    66% {
+        transform: translate(-70%, -30%) scale(0.9);
+    }
+}
+
+.grid-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+}

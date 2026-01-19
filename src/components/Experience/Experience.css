@@ -1,0 +1,140 @@
+.timeline {
+    position: relative;
+    max-width: 80%;
+    margin: 0 auto;
+    padding-left: 40px;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--primary), var(--secondary));
+}
+
+.timeline-item {
+    margin-bottom: var(--spacing-lg);
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+
+
+.timeline-dot {
+    position: absolute;
+    left: -45px;
+    top: 30px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--primary);
+}
+
+.dot-ping {
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid var(--primary);
+    animation: ping 2s infinite;
+}
+
+@keyframes ping {
+    0% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: scale(2);
+        opacity: 0;
+    }
+}
+
+.timeline-card {
+    margin-left: 0;
+}
+
+.company-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-sm);
+    border-bottom: 1px solid var(--bg-glass);
+}
+
+.company-logo {
+    width: 60px;
+    height: 60px;
+    border-radius: var(--radius-sm);
+    background: white;
+    padding: 8px;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.company-logo:hover {
+    transform: rotate(5deg) scale(1.1);
+}
+
+.project-item {
+    margin-bottom: var(--spacing-md);
+    padding-left: var(--spacing-sm);
+    border-left: 2px solid var(--bg-glass);
+    transition: all 0.3s ease;
+}
+
+.project-item:hover {
+    border-left-color: var(--primary);
+    transform: translateX(5px);
+}
+
+.project-item h4 {
+    color: var(--text-primary);
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+
+.tech-stack {
+    font-size: 0.85rem;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+@media (max-width: 768px) {
+    .timeline {
+        padding-left: 0;
+        max-width: 100%;
+    }
+
+    .timeline::before {
+        display: none;
+    }
+
+    .timeline-dot {
+        display: none;
+    }
+
+    .timeline-card {
+        margin-left: 0;
+    }
+
+    .company-logo {
+        width: 40px;
+        height: 40px;
+        padding: 5px;
+    }
+
+    .company-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-xs);
+    }
+
+    .heading-md {
+        font-size: 1.2rem;
+    }
+}
