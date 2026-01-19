@@ -21,9 +21,7 @@
     transition: transform 0.3s ease;
 }
 
-.timeline-item:hover {
-    transform: translateX(10px);
-}
+
 
 .timeline-dot {
     position: absolute;

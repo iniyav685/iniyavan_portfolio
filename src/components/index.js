@@ -9,4 +9,5 @@ export { default as Contact } from './Contact/Contact';
 export { default as Footer } from './Footer/Footer';
 export { default as Background } from './Background/Background';
 export { default as ProgressBar } from './ProgressBar/ProgressBar';
+export { default as Toast } from './Toast/Toast';
 export * from './shared';

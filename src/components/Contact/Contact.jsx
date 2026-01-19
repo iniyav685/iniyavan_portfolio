@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { RevealSection, MagneticButton } from '../shared';
+import Toast from '../Toast/Toast';
 import './Contact.css';
 
 const emailEndpoint = import.meta.env.VITE_API_GATEWAY_ENDPOINT;
@@ -8,24 +9,39 @@ const Contact = ({ contactData }) => {
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
     const [message, setMessage] = useState('');
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [toast, setToast] = useState({ show: false, message: '', type: 'info' });
+
+    const showToast = (message, type) => {
+        setToast({ show: true, message, type });
+    };
+
+    const hideToast = () => {
+        setToast(prev => ({ ...prev, show: false }));
+    };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        setIsSubmitting(true);
+
         try {
             const response = await fetch(emailEndpoint, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ name, email, message }),
             });
+
             if (response.ok) {
-                alert("Message sent!");
+                showToast("Message sent successfully!", "success");
                 setName(''); setEmail(''); setMessage('');
             } else {
-                alert("Failed to send message. Please try again.");
+                showToast("Failed to send message. Please try again.", "error");
             }
         } catch (error) {
             console.error("Error:", error);
-            alert("Failed to send message. Please try again.");
+            showToast("Failed to send message. Please try again.", "error");
+        } finally {
+            setIsSubmitting(false);
         }
     };
 
@@ -58,6 +74,7 @@ const Contact = ({ contactData }) => {
                                         value={name}
                                         onChange={(e) => setName(e.target.value)}
                                         required
+                                        disabled={isSubmitting}
                                     />
                                 </div>
                                 <div className="form-group">
@@ -69,6 +86,7 @@ const Contact = ({ contactData }) => {
                                         value={email}
                                         onChange={(e) => setEmail(e.target.value)}
                                         required
+                                        disabled={isSubmitting}
                                     />
                                 </div>
                                 <div className="form-group">
@@ -80,10 +98,15 @@ const Contact = ({ contactData }) => {
                                         value={message}
                                         onChange={(e) => setMessage(e.target.value)}
                                         required
+                                        disabled={isSubmitting}
                                     ></textarea>
                                 </div>
-                                <button type="submit" className="btn btn-primary btn-glow submit-btn">
-                                    Send Message
+                                <button
+                                    type="submit"
+                                    className="btn btn-primary btn-glow submit-btn"
+                                    disabled={isSubmitting}
+                                >
+                                    {isSubmitting ? 'Sending...' : 'Send Message'}
                                 </button>
                             </form>
                         </div>
@@ -119,6 +142,13 @@ const Contact = ({ contactData }) => {
                     </div>
                 </div>
             </div>
+
+            <Toast
+                show={toast.show}
+                message={toast.message}
+                type={toast.type}
+                onClose={hideToast}
+            />
         </section>
     );
 };
