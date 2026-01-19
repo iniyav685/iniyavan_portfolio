@@ -1,0 +1,5 @@
+.footer {
+    padding: var(--spacing-lg) 0;
+    text-align: center;
+    border-top: 1px solid var(--bg-glass);
+}

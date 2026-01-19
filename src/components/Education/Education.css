@@ -1,0 +1,70 @@
+.education-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+}
+
+.skills-section {
+    margin-top: var(--spacing-xl);
+}
+
+.skills-title {
+    text-align: center;
+    margin-bottom: var(--spacing-md);
+}
+
+.skill-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-sm);
+    background: var(--bg-card);
+    border: 1px solid var(--bg-glass);
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+}
+
+.skill-item img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+}
+
+.skill-item span {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.skill-item:hover {
+    border-color: var(--primary);
+    background: rgba(100, 255, 218, 0.05);
+}
+
+/* Scroller Animation */
+.scroller {
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, white 10%, white 90%, transparent);
+}
+
+.scroller__inner {
+    display: flex;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) 0;
+    width: max-content;
+}
+
+.scroller[data-animated="true"] .scroller__inner {
+    animation: scroll 30s linear infinite;
+}
+
+.scroller[data-direction="left"][data-animated="true"] .scroller__inner {
+    animation-direction: reverse;
+}
+
+@keyframes scroll {
+    to {
+        transform: translateX(-50%);
+    }
+}
