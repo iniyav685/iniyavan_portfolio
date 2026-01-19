@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
-import { motion } from 'framer-motion';
 import { RevealSection, MagneticButton } from '../shared';
-import { containerVariants, itemVariants } from '../../animations';
+import { useInView, getStaggerDelay } from '../../animations';
 import './Education.css';
 
 const Education = ({ educationData }) => {
@@ -27,41 +26,33 @@ const Education = ({ educationData }) => {
         <section className="section" id="education">
             <div className="container">
                 <RevealSection>
-                    <motion.h2 className="section-heading">
+                    <h2 className="section-heading">
                         <span className="heading-number">01.</span>
                         <span className="heading-text">Education & Skills</span>
                         <span className="heading-line" />
-                    </motion.h2>
+                    </h2>
                 </RevealSection>
 
-                <motion.div
-                    className="education-grid"
-                    variants={containerVariants}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, margin: "-100px" }}
-                >
-                    {educationData.institutions.map((institution) => (
-                        <motion.div
-                            key={institution.id}
-                            className="glass-card card-hover"
-                            variants={itemVariants}
-                        >
-                            <div className="card-glow" />
-                            <h3 className="heading-md">{institution.name}</h3>
-                            <p className="text-body text-sm">{institution.level}</p>
-                            <p className="text-body text-accent">{institution.location}</p>
-                            {institution.certificate && (
-                                <MagneticButton
-                                    href={institution.certificate.url}
-                                    className="btn btn-outline btn-sm"
-                                >
-                                    {institution.certificate.label}
-                                </MagneticButton>
-                            )}
-                        </motion.div>
+                <div className="education-grid">
+                    {educationData.institutions.map((institution, index) => (
+                        <RevealSection key={institution.id}>
+                            <div className="glass-card card-hover" style={getStaggerDelay(index, 0.15)}>
+                                <div className="card-glow" />
+                                <h3 className="heading-md">{institution.name}</h3>
+                                <p className="text-body text-sm">{institution.level}</p>
+                                <p className="text-body text-accent">{institution.location}</p>
+                                {institution.certificate && (
+                                    <MagneticButton
+                                        href={institution.certificate.url}
+                                        className="btn btn-outline btn-sm"
+                                    >
+                                        {institution.certificate.label}
+                                    </MagneticButton>
+                                )}
+                            </div>
+                        </RevealSection>
                     ))}
-                </motion.div>
+                </div>
 
                 {/* Skills Marquee */}
                 <RevealSection>
@@ -70,28 +61,20 @@ const Education = ({ educationData }) => {
                         <div className="scroller" data-direction="right" data-speed="fast">
                             <div className="scroller__inner">
                                 {educationData.skills.row1.map((skill, i) => (
-                                    <motion.div
-                                        key={i}
-                                        className="skill-item"
-                                        whileHover={{ scale: 1.1, y: -5 }}
-                                    >
+                                    <div key={i} className="skill-item">
                                         <img src={skill.image} alt={skill.name} />
                                         <span>{skill.name}</span>
-                                    </motion.div>
+                                    </div>
                                 ))}
                             </div>
                         </div>
                         <div className="scroller" data-direction="left" data-speed="fast" style={{ marginTop: '1rem' }}>
                             <div className="scroller__inner">
                                 {educationData.skills.row2.map((skill, i) => (
-                                    <motion.div
-                                        key={i}
-                                        className="skill-item"
-                                        whileHover={{ scale: 1.1, y: -5 }}
-                                    >
+                                    <div key={i} className="skill-item">
                                         <img src={skill.image} alt={skill.name} />
                                         <span>{skill.name}</span>
-                                    </motion.div>
+                                    </div>
                                 ))}
                             </div>
                         </div>

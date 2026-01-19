@@ -34,6 +34,7 @@
   --radius-md: 16px;
   --radius-lg: 24px;
   --transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 * {
@@ -115,6 +116,29 @@ ul {
 .section {
   padding: var(--spacing-xl) 0;
   position: relative;
+}
+
+/* ========================
+   REVEAL ANIMATIONS
+======================== */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s var(--ease-out);
+}
+
+.reveal-section.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fade-in {
+  opacity: 0;
+  transition: opacity 0.8s var(--ease-out);
+}
+
+.fade-in.in-view {
+  opacity: 1;
 }
 
 /* ========================
@@ -217,6 +241,7 @@ ul {
 .btn-primary:hover {
   background: #7cffdc;
   box-shadow: 0 0 30px rgba(100, 255, 218, 0.4);
+  transform: translateY(-2px);
 }
 
 .btn-glow {
@@ -231,6 +256,7 @@ ul {
 
 .btn-outline:hover {
   background: rgba(100, 255, 218, 0.1);
+  transform: translateY(-2px);
 }
 
 .btn-sm {
@@ -238,8 +264,12 @@ ul {
   font-size: 0.9rem;
 }
 
-.btn-arrow {
-  font-size: 1.2rem;
+.magnetic-btn {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.magnetic-btn:hover {
+  transform: scale(1.02);
 }
 
 /* ========================

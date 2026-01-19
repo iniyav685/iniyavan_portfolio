@@ -1,11 +1,21 @@
-import { motion, useScroll, useSpring } from 'framer-motion';
+import { useEffect, useState } from 'react';
 import './ProgressBar.css';
 
 const ProgressBar = () => {
-    const { scrollYProgress } = useScroll();
-    const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
+    const [scrollProgress, setScrollProgress] = useState(0);
 
-    return <motion.div className="progress-bar" style={{ scaleX }} />;
+    useEffect(() => {
+        const handleScroll = () => {
+            const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = (window.scrollY / totalHeight) * 100;
+            setScrollProgress(progress);
+        };
+
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
+
+    return <div className="progress-bar" style={{ width: `${scrollProgress}%` }} />;
 };
 
 export default ProgressBar;

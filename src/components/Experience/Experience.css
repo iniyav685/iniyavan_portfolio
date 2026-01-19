@@ -1,5 +1,6 @@
 .timeline {
     position: relative;
+    max-width: 80%;
     margin: 0 auto;
     padding-left: 40px;
 }
@@ -17,6 +18,11 @@
 .timeline-item {
     margin-bottom: var(--spacing-lg);
     position: relative;
+    transition: transform 0.3s ease;
+}
+
+.timeline-item:hover {
+    transform: translateX(10px);
 }
 
 .timeline-dot {
@@ -34,6 +40,19 @@
     inset: -4px;
     border-radius: 50%;
     border: 2px solid var(--primary);
+    animation: ping 2s infinite;
+}
+
+@keyframes ping {
+    0% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: scale(2);
+        opacity: 0;
+    }
 }
 
 .timeline-card {
@@ -56,12 +75,23 @@
     background: white;
     padding: 8px;
     object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.company-logo:hover {
+    transform: rotate(5deg) scale(1.1);
 }
 
 .project-item {
     margin-bottom: var(--spacing-md);
     padding-left: var(--spacing-sm);
     border-left: 2px solid var(--bg-glass);
+    transition: all 0.3s ease;
+}
+
+.project-item:hover {
+    border-left-color: var(--primary);
+    transform: translateX(5px);
 }
 
 .project-item h4 {

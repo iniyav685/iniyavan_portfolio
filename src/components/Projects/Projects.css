@@ -11,11 +11,12 @@
     padding: var(--spacing-md);
     position: relative;
     overflow: hidden;
-    transition: var(--transition);
+    transition: all 0.4s var(--ease-out);
 }
 
 .project-card:hover {
     border-color: var(--primary);
+    transform: translateY(-10px);
 }
 
 .project-card-inner {
@@ -31,6 +32,11 @@
     top: -20px;
     right: 10px;
     z-index: 1;
+    transition: color 0.3s ease;
+}
+
+.project-card:hover .project-number {
+    color: rgba(100, 255, 218, 0.1);
 }
 
 .project-card-bg {
@@ -42,7 +48,7 @@
     background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
     opacity: 0;
     filter: blur(80px);
-    transition: var(--transition);
+    transition: opacity 0.4s ease;
 }
 
 .project-card:hover .project-card-bg {

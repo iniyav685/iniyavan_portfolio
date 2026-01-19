@@ -1,90 +1,62 @@
-import { useRef, useState } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { useInView } from '../../animations';
 
-// Animated Text Component - Word by word reveal
+// Animated Text Component - Word by word reveal with CSS
 export const AnimatedText = ({ text, className, delay = 0 }) => {
     const words = text.split(' ');
     return (
-        <motion.span className={className}>
+        <span className={className}>
             {words.map((word, i) => (
-                <motion.span
+                <span
                     key={i}
-                    initial={{ opacity: 0, y: 50, rotateX: -90 }}
-                    animate={{ opacity: 1, y: 0, rotateX: 0 }}
-                    transition={{
-                        duration: 0.8,
-                        delay: delay + i * 0.1,
-                        ease: [0.22, 1, 0.36, 1]
-                    }}
-                    style={{ display: 'inline-block', marginRight: '0.3em' }}
+                    className="animated-word"
+                    style={{ animationDelay: `${delay + i * 0.1}s` }}
                 >
-                    {word}
-                </motion.span>
+                    {word}&nbsp;
+                </span>
             ))}
-        </motion.span>
+        </span>
     );
 };
 
-// Magnetic Button Component
+// Magnetic Button Component (simplified - CSS hover only)
 export const MagneticButton = ({ children, className, href, onClick, type }) => {
-    const ref = useRef(null);
-    const [position, setPosition] = useState({ x: 0, y: 0 });
-
-    const handleMouse = (e) => {
-        const { clientX, clientY } = e;
-        const { left, top, width, height } = ref.current.getBoundingClientRect();
-        const x = (clientX - (left + width / 2)) * 0.3;
-        const y = (clientY - (top + height / 2)) * 0.3;
-        setPosition({ x, y });
-    };
-
-    const reset = () => setPosition({ x: 0, y: 0 });
-
     if (type === 'button') {
         return (
-            <motion.button
-                ref={ref}
-                type="submit"
-                className={className}
-                onClick={onClick}
-                onMouseMove={handleMouse}
-                onMouseLeave={reset}
-                animate={{ x: position.x, y: position.y }}
-                transition={{ type: 'spring', stiffness: 150, damping: 15 }}
-            >
+            <button type="submit" className={`magnetic-btn ${className}`} onClick={onClick}>
                 {children}
-            </motion.button>
+            </button>
         );
     }
 
     return (
-        <motion.a
-            ref={ref}
-            href={href}
-            className={className}
-            onMouseMove={handleMouse}
-            onMouseLeave={reset}
-            animate={{ x: position.x, y: position.y }}
-            transition={{ type: 'spring', stiffness: 150, damping: 15 }}
-        >
+        <a href={href} className={`magnetic-btn ${className}`} target={href?.startsWith('http') ? '_blank' : undefined} rel="noreferrer">
             {children}
-        </motion.a>
+        </a>
     );
 };
 
-// Reveal Section Component
-export const RevealSection = ({ children }) => {
-    const ref = useRef(null);
-    const isInView = useInView(ref, { once: true, margin: "-100px" });
+// Reveal Section Component with IntersectionObserver
+export const RevealSection = ({ children, className = '' }) => {
+    const [ref, isInView] = useInView();
 
     return (
-        <motion.div
+        <div ref={ref} className={`reveal-section ${isInView ? 'in-view' : ''} ${className}`}>
+            {children}
+        </div>
+    );
+};
+
+// Fade In component
+export const FadeIn = ({ children, delay = 0, className = '' }) => {
+    const [ref, isInView] = useInView();
+
+    return (
+        <div
             ref={ref}
-            initial={{ opacity: 0, y: 100 }}
-            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 100 }}
-            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+            className={`fade-in ${isInView ? 'in-view' : ''} ${className}`}
+            style={{ animationDelay: `${delay}s` }}
         >
             {children}
-        </motion.div>
+        </div>
     );
 };

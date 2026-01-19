@@ -10,6 +10,22 @@
     border-bottom: 1px solid var(--bg-glass);
 }
 
+.animate-slide-down {
+    animation: slideDown 0.8s var(--ease-out) forwards;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 .nav-content {
     display: flex;
     justify-content: space-between;
@@ -21,6 +37,11 @@
     font-size: 1.3rem;
     letter-spacing: -0.02em;
     cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.nav-logo:hover {
+    transform: scale(1.05);
 }
 
 .logo-bracket {
@@ -38,10 +59,39 @@
     color: var(--text-secondary);
     position: relative;
     padding: 0.5rem 0;
+    opacity: 0;
+    animation: fadeInDown 0.5s var(--ease-out) forwards;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .nav-link:hover {
     color: var(--primary);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
 }
 
 @media (max-width: 768px) {

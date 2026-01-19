@@ -1,14 +1,13 @@
 import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
 import './CustomCursor.css';
 
 const CustomCursor = () => {
-    const [cursorPosition, setCursorPosition] = useState({ x: 0, y: 0 });
+    const [position, setPosition] = useState({ x: 0, y: 0 });
     const [isHovering, setIsHovering] = useState(false);
 
     useEffect(() => {
         const handleMouseMove = (e) => {
-            setCursorPosition({ x: e.clientX, y: e.clientY });
+            setPosition({ x: e.clientX, y: e.clientY });
         };
 
         const handleMouseOver = (e) => {
@@ -30,22 +29,13 @@ const CustomCursor = () => {
 
     return (
         <>
-            <motion.div
-                className="custom-cursor"
-                animate={{
-                    x: cursorPosition.x - 20,
-                    y: cursorPosition.y - 20,
-                    scale: isHovering ? 1.5 : 1
-                }}
-                transition={{ type: 'spring', stiffness: 150, damping: 20, mass: 0.5 }}
+            <div
+                className={`custom-cursor ${isHovering ? 'hovering' : ''}`}
+                style={{ left: position.x - 20, top: position.y - 20 }}
             />
-            <motion.div
+            <div
                 className="cursor-dot"
-                animate={{
-                    x: cursorPosition.x - 4,
-                    y: cursorPosition.y - 4
-                }}
-                transition={{ type: 'spring', stiffness: 300, damping: 25, mass: 0.2 }}
+                style={{ left: position.x - 4, top: position.y - 4 }}
             />
         </>
     );
